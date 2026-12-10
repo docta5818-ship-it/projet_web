@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Rend le site adapté aux téléphones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Titre affiché dans l'onglet du navigateur et sur Google -->
+  <title>Association des Jeunes pour l’Assainissement et la Protection de l’Environnement</title>
+  <!-- Description affichée dans les résultats Google (à adapter) -->
+  <meta name="description" content="Des jeunes engagés pour l’assainissement et la protection de l’environnement au Tchad.">
+
+  <!-- Polices Google (si elles ne chargent pas, le navigateur utilise une police de secours) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap">
+  <!-- Lien vers le fichier de style : style.css doit être dans le même dossier -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ EN-TÊTE (reste en haut de l'écran quand on défile) ============ -->
+<header>
+  <div class="bar">
+    <!-- logo.jpg doit être dans le même dossier que ce fichier -->
+    <img src="logo.jpg" alt="Logo de l’association">
+    <strong>Association des Jeunes pour l’Assainissement et la Protection de l’Environnement</strong>
+  </div>
+  <!-- Menu : chaque lien mène à la section qui porte le même id (#apropos, #actions...) -->
+  <nav aria-label="Navigation principale">
+    <a href="#apropos">Qui sommes-nous</a>
+    <a href="#actions">Nos actions</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#rejoindre">Nous rejoindre</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ BANDEAU D'ACCUEIL ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <img src="logo.jpg" alt="Trois jeunes portent la carte du Tchad au-dessus de la végétation">
+      <!-- Slogan provisoire : à remplacer par celui de l'association -->
+      <h1>Ensemble, nous portons le Tchad vers un environnement sain.</h1>
+      <p>Des jeunes engagés pour des quartiers propres, des arbres qui poussent et une génération qui agit.</p>
+      <div class="btns">
+        <a class="btn" href="#rejoindre">Rejoindre l’association</a>
+        <a class="btn alt" href="#actions">Voir nos actions</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CHIFFRES CLÉS (remplacer les 00 par les vrais chiffres) ============ -->
+  <div class="wrap">
+    <div class="facts" aria-label="Chiffres clés">
+      <div><b>00</b><span>jeunes membres</span></div>
+      <div><b>00</b><span>campagnes de salubrité</span></div>
+      <div><b>000</b><span>arbres plantés</span></div>
+      <div><b>00</b><span>quartiers touchés</span></div>
+    </div>
+  </div>
+
+  <!-- ============ QUI SOMMES-NOUS ============ -->
+  <section id="apropos">
+    <div class="wrap two">
+      <div>
+        <h2>Qui sommes-nous</h2>
+        <p>Nous sommes une association de jeunes qui agit pour l’assainissement et la protection de l’environnement au Tchad.</p>
+        <p>Notre emblème le dit simplement : un homme, une femme et un jeune soulèvent ensemble le pays. La propreté de nos villes et la santé de nos terres sont l’affaire de tous.</p>
+      </div>
+      <div>
+        <h3>Notre mission</h3>
+        <p>Mobiliser les jeunes pour assainir leur cadre de vie, planter et protéger la végétation, et sensibiliser les communautés.</p>
+        <h3>Notre vision</h3>
+        <p>Un Tchad propre, vert et durable, porté par sa jeunesse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOS ACTIONS (dupliquer un bloc <article> pour en ajouter une) ============ -->
+  <section id="actions" class="fond-ciel">
+    <div class="wrap">
+      <h2>Nos actions</h2>
+      <div class="act">
+        <article>
+          <h3>Assainissement</h3>
+          <p>Opérations de nettoyage dans les quartiers, les marchés et les écoles, avec les habitants.</p>
+        </article>
+        <article>
+          <h3>Reboisement</h3>
+          <p>Plantation et entretien d’arbres pour lutter contre l’avancée du désert et donner de l’ombre aux quartiers.</p>
+        </article>
+        <article>
+          <h3>Sensibilisation</h3>
+          <p>Causeries, ateliers et campagnes pour changer les habitudes : tri des déchets, eau propre, hygiène.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTUALITÉS (alimentées par les membres via un Google Sheet) ============
+       Les membres n'ont pas besoin de toucher au code : ils ajoutent une ligne dans le
+       tableau Google Sheet (colonnes : date | titre | resume | image) et l'actualité
+       apparaît ici toute seule. Le script qui fait ça est tout en bas de la page. -->
+  <section id="actualites">
+    <div class="wrap">
+      <h2>Actualités</h2>
+      <!-- Cette zone est remplie automatiquement par le script -->
+      <div class="news" id="liste-actus">
+        <p>Chargement des actualités…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REJOIGNEZ-NOUS : FORMULAIRE D'ADHÉSION ============
+       IMPORTANT : une page web seule ne peut pas envoyer d'email.
+       Le formulaire a besoin d'un service qui reçoit les réponses. Trois options :
+
+       1) Formspree (gratuit, le plus simple) :
+          - créer un compte sur formspree.io, créer un formulaire ;
+          - copier votre lien (ex. https://formspree.io/f/abcd1234) ;
+          - le coller dans action="..." ci-dessous à la place de VOTRE_ID.
+          Les réponses arrivent alors dans la boîte email de l'association.
+
+       2) Remplacer l'action par : action="mailto:contact@exemple.td"
+          (ouvre l'application email du visiteur : moins fiable, à éviter si possible).
+
+       3) Utiliser Google Forms et mettre son lien dans un bouton à la place de ce formulaire
+          (les réponses se rangent dans un Google Sheet). -->
+  <section id="rejoindre" class="fond-ciel">
+    <div class="wrap two">
+
+      <!-- Texte d'invitation à gauche -->
+      <div>
+        <h2>Rejoignez-nous</h2>
+        <p>Chaque jeune compte. Remplissez ce formulaire pour devenir membre, participer à une prochaine action ou nous soutenir. Nous vous répondrons rapidement.</p>
+        <ul class="pourquoi">
+          <li>Participer aux campagnes de salubrité</li>
+          <li>Planter et protéger des arbres</li>
+          <li>Sensibiliser votre quartier</li>
+        </ul>
+      </div>
+
+      <!-- Formulaire à droite -->
+      <form class="carte" action="https://formspree.io/f/VOTRE_ID" method="POST">
+        <!-- Objet de l'email reçu par l'association -->
+        <input type="hidden" name="_subject" value="Nouvelle demande d’adhésion (site web)">
+
+        <!-- Champ piège contre le spam : caché aux humains, les robots le remplissent -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="piege" aria-hidden="true">
+
+        <!-- required = champ obligatoire : le navigateur vérifie avant l'envoi -->
+        <label for="nom">Nom et prénom *</label>
+        <input id="nom" name="nom" type="text" required autocomplete="name">
+
+        <label for="tel">Téléphone / WhatsApp *</label>
+        <input id="tel" name="telephone" type="tel" required autocomplete="tel" placeholder="+235 ...">
+
+        <label for="mail">Email (facultatif)</label>
+        <input id="mail" name="email" type="email" autocomplete="email">
+
+        <label for="ville">Ville et quartier *</label>
+        <input id="ville" name="ville" type="text" required placeholder="Ex. N’Djamena, Amtoukoui">
+
+        <label for="age">Tranche d’âge</label>
+        <select id="age" name="age">
+          <option value="">Choisir</option>
+          <option>Moins de 18 ans</option>
+          <option>18 – 25 ans</option>
+          <option>26 – 35 ans</option>
+          <option>Plus de 35 ans</option>
+        </select>
+
+        <label for="domaine">Domaine qui vous intéresse</label>
+        <select id="domaine" name="domaine">
+          <option>Assainissement</option>
+          <option>Reboisement</option>
+          <option>Sensibilisation</option>
+          <option>Autre</option>
+        </select>
+
+        <label for="msg">Pourquoi voulez-vous rejoindre l’association ?</label>
+        <textarea id="msg" name="motivation" rows="4"></textarea>
+
+        <!-- Case de consentement obligatoire -->
+        <label class="check">
+          <input type="checkbox" name="consentement" required>
+          <span>J’accepte que l’association utilise ces informations pour me contacter.</span>
+        </label>
+
+        <button type="submit" class="btn">Envoyer ma demande</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ============ CONTACT (remplacer par les vraies coordonnées) ============ -->
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Contact</h2>
+      <dl>
+        <div><dt>Adresse</dt><dd>N’Djamena, Tchad (à compléter)</dd></div>
+        <div><dt>Téléphone</dt><dd>+235 00 00 00 00</dd></div>
+        <div><dt>Email</dt><dd>contact@exemple.td</dd></div>
+        <div><dt>Réseaux sociaux</dt><dd>Facebook, WhatsApp (liens à ajouter)</dd></div>
+      </dl>
+      <!-- Cette note est à supprimer quand le contenu réel sera en place -->
+      <p class="note">Maquette provisoire : textes, chiffres et coordonnées sont des exemples à remplacer.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer>
+  <div class="wrap">© 2026 Association des Jeunes pour l’Assainissement et la Protection de l’Environnement</div>
+</footer>
+
+<!-- ============ SCRIPT DES ACTUALITÉS ============
+     Ce script lit le Google Sheet de l'association et affiche une carte par ligne.
+     Pour le brancher : dans Google Sheets > Fichier > Partager > Publier sur le Web >
+     choisir la feuille > format CSV > Publier, puis coller le lien ci-dessous. -->
+<script>
+/* Lien CSV du Google Sheet (à remplacer) */
+const LIEN_ACTUS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQJ7p_H9_RYkNkDzpfMVfbpiNs13FoKtqm5xeOCeRzHYjRKZmZZGB7tSIY1yz9usKENdA_4GfniL6bS/pub?gid=0&single=true&output=csv";
+
+/* Transforme un fichier CSV en tableau de lignes.
+   Gère les textes entre guillemets qui contiennent des virgules. */
+function lireCSV(texte) {
+  const lignes = [];
+  let ligne = [], champ = "", entreGuillemets = false;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte[i];
+    if (entreGuillemets) {
+      if (c === '"') {
+        if (texte[i + 1] === '"') { champ += '"'; i++; }  // guillemet doublé = guillemet réel
+        else entreGuillemets = false;
+      } else champ += c;
+    } else if (c === '"') entreGuillemets = true;
+    else if (c === ",") { ligne.push(champ); champ = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && texte[i + 1] === "\n") i++;
+      ligne.push(champ); champ = "";
+      lignes.push(ligne); ligne = [];
+    } else champ += c;
+  }
+  if (champ !== "" || ligne.length) { ligne.push(champ); lignes.push(ligne); }
+  return lignes;
+}
+
+/* Télécharge le tableau et crée une carte par actualité */
+async function chargerActus() {
+  const zone = document.getElementById("liste-actus");
+  try {
+    const reponse = await fetch(LIEN_ACTUS);
+    if (!reponse.ok) throw new Error("Tableau introuvable");
+
+    // slice(1) ignore la ligne des titres de colonnes ; on garde les lignes qui ont un titre
+    const actus = lireCSV(await reponse.text())
+      .slice(1)
+      .filter(l => l[1] && l[1].trim())
+      .reverse()      // les plus récentes (en bas du tableau) s'affichent en premier
+      .slice(0, 6);   // maximum 6 actualités affichées
+
+    if (!actus.length) { zone.textContent = "Les actualités arriveront bientôt."; return; }
+    zone.innerHTML = "";
+
+    actus.forEach(([date, titre, resume, image]) => {
+      const carte = document.createElement("article");
+
+      // Photo si le lien commence par https://, sinon bloc coloré par défaut
+      let visuel;
+      if (image && image.trim().startsWith("https://")) {
+        visuel = document.createElement("img");
+        visuel.src = image.trim();
+        visuel.alt = titre;
+        visuel.loading = "lazy";
+      } else {
+        visuel = document.createElement("div");
+      }
+      visuel.className = "ph";
+
+      // textContent (et non innerHTML) : le texte saisi ne peut pas injecter de code
+      const texte = document.createElement("div");
+      texte.className = "t";
+      const d = document.createElement("time"); d.textContent = date || "";
+      const h = document.createElement("h3");   h.textContent = titre;
+      const p = document.createElement("p");    p.textContent = resume || "";
+      texte.append(d, h, p);
+
+      carte.append(visuel, texte);
+      zone.append(carte);
+    });
+  } catch (e) {
+    zone.textContent = "Les actualités sont momentanément indisponibles.";
+  }
+}
+chargerActus();
+</script>
+
+</body>
+</html>

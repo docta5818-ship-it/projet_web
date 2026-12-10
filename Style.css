@@ -1,0 +1,164 @@
+/* =====================================================
+   1. COULEURS ET RÉGLAGES DE BASE
+   Pour changer l'identité visuelle, modifier seulement
+   les couleurs ci-dessous (elles viennent du logo).
+   ===================================================== */
+:root {
+  --bg: #f7f6e4;       /* fond de la page (beige clair) */
+  --sky: #d3eae6;      /* fond des sections colorées (vert d'eau) */
+  --surface: #ffffff;  /* fond des cartes et du formulaire */
+  --ink: #16301f;      /* couleur du texte */
+  --muted: #4d6454;    /* texte secondaire */
+  --green: #2a8f45;    /* vert principal (boutons) */
+  --deep: #17552b;     /* vert foncé (titres, chiffres) */
+  --blue: #1c7ed6;     /* bleu (focus, détails) */
+  --line: #d9ddc3;     /* traits de séparation */
+  --on-green: #ffffff; /* texte sur fond vert */
+
+  box-sizing: border-box;
+  /* Évite que le contenu passe sous la barre d'état des téléphones */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mode sombre automatique si le téléphone est en mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1b13; --sky: #12302a; --surface: #16291d; --ink: #e7f0e3;
+    --muted: #a3b8a8; --green: #4fc06c; --deep: #8fdca3; --blue: #5aa9f0;
+    --line: #27402f; --on-green: #0e1b13;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Défilement doux, avec une marge pour ne pas cacher les titres sous l'en-tête */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 "Public Sans", system-ui, sans-serif;
+}
+
+/* Titres : police Fraunces, tailles qui s'adaptent à l'écran (clamp) */
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.15; margin: 0 0 .6em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 5.5vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; max-width: 62ch; }
+a  { color: inherit; }
+
+/* Contour visible quand on navigue au clavier (accessibilité) */
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Conteneur centré : limite la largeur du contenu sur grand écran */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* =====================================================
+   2. EN-TÊTE ET MENU
+   ===================================================== */
+header {
+  position: sticky;                    /* reste collé en haut */
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+/* Bande qui couvre la barre d'état du téléphone */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 30;
+}
+.bar { display: flex; align-items: center; gap: 12px; padding: 8px 20px; max-width: 1040px; margin: 0 auto; }
+.bar img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.bar strong { font: 600 .8rem/1.25 "Public Sans", sans-serif; flex: 1; min-width: 0; }
+
+/* Menu qui défile horizontalement sur petit écran */
+nav { display: flex; gap: 4px; overflow-x: auto; padding: 0 14px 8px; max-width: 1040px; margin: 0 auto; scrollbar-width: none; }
+nav a { white-space: nowrap; text-decoration: none; padding: 6px 12px; border-radius: 99px; font-weight: 500; font-size: .95rem; color: var(--muted); }
+nav a:hover { background: var(--sky); color: var(--ink); }
+
+/* =====================================================
+   3. BANDEAU D'ACCUEIL
+   ===================================================== */
+.hero { background: linear-gradient(180deg, var(--sky), var(--bg)); padding: 44px 0 56px; text-align: center; }
+.hero img { width: min(280px, 68vw); height: auto; border-radius: 50%; box-shadow: 0 18px 40px rgba(23,85,43,.25); margin-bottom: 28px; }
+.hero p { margin: 0 auto 1.4em; color: var(--muted); font-size: 1.15rem; }
+
+/* Boutons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-block; padding: 13px 24px; border-radius: 99px; font: 600 1rem "Public Sans", sans-serif; text-decoration: none; background: var(--green); color: var(--on-green); border: 0; cursor: pointer; }
+.btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--green); }
+
+/* =====================================================
+   4. SECTIONS
+   ===================================================== */
+section { padding: 56px 0; }
+.fond-ciel { background: var(--sky); }   /* section à fond coloré */
+
+/* Chiffres clés : s'organisent automatiquement selon la largeur */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div { padding: 22px 16px; border-left: 1px solid var(--line); }
+.facts div:first-child { border-left: 0; }
+.facts b { display: block; font: 700 2rem/1 Fraunces, Georgia, serif; color: var(--deep); margin-bottom: 6px; }
+.facts span { color: var(--muted); font-size: .95rem; }
+
+/* Deux colonnes sur ordinateur, une seule sur téléphone */
+.two { display: grid; gap: 28px; }
+@media (min-width: 760px) {
+  .two { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 64px 0 72px; }
+}
+
+/* Liste des actions */
+.act article { display: grid; gap: 4px; padding: 22px 0; border-top: 1px solid var(--line); }
+.act article:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .act article { grid-template-columns: 280px 1fr; gap: 28px; } }
+.act h3 { margin: 0; color: var(--deep); }
+.act p  { margin: 0; }
+
+/* Actualités : 3 cartes côte à côte sur ordinateur */
+.news { display: grid; gap: 16px; }
+@media (min-width: 760px) { .news { grid-template-columns: repeat(3, 1fr); } }
+.news article { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.ph { display: block; width: 100%; height: 120px; object-fit: cover; background: linear-gradient(135deg, var(--green), var(--blue)); opacity: .85; }
+.news .t { padding: 16px; }
+.news time { font-size: .85rem; color: var(--muted); }
+
+/* =====================================================
+   5. FORMULAIRE « REJOIGNEZ-NOUS »
+   ===================================================== */
+.pourquoi { padding-left: 1.2em; color: var(--muted); }
+.pourquoi li { margin-bottom: .4em; }
+
+.carte { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.carte label { display: block; font-weight: 600; font-size: .95rem; margin: 16px 0 6px; }
+.carte label:first-of-type { margin-top: 0; }
+.carte input[type="text"], .carte input[type="tel"], .carte input[type="email"], .carte select, .carte textarea {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--ink);
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px;
+}
+.carte input:focus, .carte select:focus, .carte textarea:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(42,143,69,.25); }
+/* Case à cocher + son texte sur la même ligne */
+.carte .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 18px 0; }
+.carte .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--green); }
+.carte .btn { width: 100%; }
+/* Champ anti-spam : invisible pour les humains */
+.piege { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+
+/* =====================================================
+   6. CONTACT ET PIED DE PAGE
+   ===================================================== */
+.contact dl { display: grid; gap: 14px; margin: 0; }
+.contact dt { font-weight: 600; }
+.contact dd { margin: 0; color: var(--muted); }
+.note { font-size: .9rem; color: var(--muted); border-left: 4px solid var(--blue); padding-left: 12px; margin-top: 24px; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 32px; color: var(--muted); font-size: .9rem; }
+
+/* Respect des personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
